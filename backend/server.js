@@ -1,9 +1,13 @@
+const path = require('path');
 const express = require('express');
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Enable JSON body parsing for incoming requests
 app.use(express.json());
+
+// Serve frontend static assets (HTML, CSS, JS)
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Enable CORS so the frontend can communicate with the backend
 app.use((req, res, next) => {

@@ -5,7 +5,10 @@
  * using the standard browser fetch() API.
  */
 
-const API_BASE_URL = 'http://localhost:3000';
+// Adapt to same origin if served together, or localhost:3000 if opened directly
+const API_BASE_URL = (typeof window !== 'undefined' && window.location.origin && window.location.origin.startsWith('http'))
+  ? (window.location.port === '3000' ? '' : 'http://localhost:3000')
+  : 'http://localhost:3000';
 
 const IdeaAPI = {
   /**
